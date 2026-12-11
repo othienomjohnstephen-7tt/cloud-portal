@@ -1,7 +1,7 @@
 {
-  "version": "invalid-semver-test",
-  "buildId": "build-100-initial",
+  "version": "1.0.1",
+  "buildId": "build-101-release",
   "commitSha": "local-dev",
   "environment": "aws-s3-production",
-  "deployedAt": "2026-12-11T09:45:00Z"
+  "deployedAt": "2026-12-11T11:10:00Z"
 }

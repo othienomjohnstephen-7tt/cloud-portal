@@ -39,28 +39,21 @@ This file consolidates all captured evidence screenshots so far (ready to insert
 
 ---
 
-### 5. Responsive Mobile Viewport (`412x915`)
-*Covers: Item 2(c)*
-
-![Mobile Responsive Portal](evidence/06-portal-mobile-responsive.png)
-
----
-
-### 6. Automated Python `unittest` Suite (9/9 Passing) & Terraform Formatting/Validation
+### 5. Automated Python `unittest` Suite (9/9 Passing) & Terraform Formatting/Validation
 *Covers: Item 3(e), Item 5(a), Submission Item 5*
 
 ![Local Automated Tests and Terraform Validation](evidence/04-local-tests-and-terraform-validate.png)
 
 ---
 
-### 7. GitHub Repository Structure & Documentation
+### 6. GitHub Repository Structure & Documentation
 *Covers: Item 6(b), Submission Item 1, Submission Item 10*
 
 ![GitHub Repository Overview](evidence/07-github-repository.png)
 
 ---
 
-### 8. GitHub Actions Workflows Overview & Successful CI Execution (`#1`)
+### 7. GitHub Actions Workflows Overview & Successful CI Execution (`#1`)
 *Covers: Item 4(a), Item 4(b), Submission Item 7*
 
 ![GitHub Actions Runs List](evidence/08-github-actions-runs.png)
@@ -82,6 +75,8 @@ This file consolidates all captured evidence screenshots so far (ready to insert
 *Covers: Item 4(c), Item 4(d), Submission Items 7 & 8 — Assumed role `arn:aws:sts::734961071504:assumed-role/cloud-portal-prod-gha-deploy-role/GitHubActions` with zero permanent AWS access keys*
 
 ![GitHub Actions CD Success Run #9](evidence/10-github-cd-oidc-success.png)
+
+![GitHub Repository OIDC Variables](evidence/11-github-variables-and-secrets.png)
 
 ![OIDC STS Role Assumption and S3 Sync Logs](evidence/11-oidc-sts-logs-terminal.png)
 

@@ -269,8 +269,8 @@ In accordance with UTAMU Academic Integrity Guidelines (Examination Instruction 
 ## Appendices (Supporting Evidence Index)
 All 18 captured screenshots are compiled in `docs/evidence/` and embedded in `docs/evidence-report.md`:
 - **Appendix A:** Cloud Architecture Diagram (`docs/architecture-diagram.svg`, `docs/evidence/01-architecture-diagram.png`)
-- **Appendix B:** Web Portal UI Screenshots (`docs/evidence/02-portal-homepage-desktop.png`, `03-portal-fullpage-sections.png`, `05-portal-fullpage-with-footer.png`, `06-portal-mobile-responsive.png`)
+- **Appendix B:** Web Portal UI Screenshots (`docs/evidence/02-portal-homepage-desktop.png`, `03-portal-fullpage-sections.png`, `05-portal-fullpage-with-footer.png`)
 - **Appendix C:** Automated Testing & Terraform CLI Evidence (`docs/evidence/04-local-tests-and-terraform-validate.png`, `10-aws cloudshell output.png`)
-- **Appendix D:** GitHub Repository, OIDC CD Success & Controlled Failure Evidence (`docs/evidence/07-github-repository.png`, `08-github-actions-runs.png`, `09-github-actions-ci-pass.png`, `10-github-cd-oidc-success.png`, `11-oidc-sts-logs-terminal.png`, `13-controlled-failure-ci-red.png`, `14-controlled-failure-log.png`, `15-pr-merged-and-checks-green.png`, `17-github-actions-cd-merge-auto-deploy.png`)
+- **Appendix D:** GitHub Repository, OIDC CD Success & Controlled Failure Evidence (`docs/evidence/07-github-repository.png`, `08-github-actions-runs.png`, `09-github-actions-ci-pass.png`, `10-github-cd-oidc-success.png`, `11-github-variables-and-secrets.png`, `11-oidc-sts-logs-terminal.png`, `13-controlled-failure-ci-red.png`, `14-controlled-failure-log.png`, `15-pr-merged-and-checks-green.png`, `17-github-actions-cd-merge-auto-deploy.png`)
 - **Appendix E:** Live Deployed AWS S3 Portal Before (`v1.0.0`) & After (`v1.0.1`) Automated Update (`docs/evidence/12-live-aws-s3-portal-v100.png`, `16-live-aws-s3-portal-updated-v101.png`)
 

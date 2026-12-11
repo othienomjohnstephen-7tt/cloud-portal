@@ -1,0 +1,78 @@
+UTAMU CNW 2203 — CLOUD COMPUTING PROJECT EXAMINATION
+SUBMISSION DELIVERABLES PACKAGE
+====================================================
+
+Student Name:        Othieno M johnStephen
+Registration Number: MAY24/BCS/4439U
+Programme:           BSc. CS (Year 3 / Semester 2)
+Application Name:    BridgePoint Information Network (BIN)
+Target AWS Region:   eu-north-1 (Europe — Stockholm)
+AWS Account ID:      734961071504
+
+REQUIRED SUBMISSION URLS (ITEMS 1 & 2)
+--------------------------------------
+1. GitHub Repository URL:
+   https://github.com/othienomjohnstephen-7tt/cloud-portal
+
+2. Deployed Application URL:
+   http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com
+
+3. Technical Report (Word Document — 10 pages with screenshots included):
+   CNW2203-Technical-Report-Othieno-M-johnStephen.docx
+
+FOLDER CONTENTS MAPPED TO EXAM SUBMISSION ITEMS (ITEMS 1–10)
+------------------------------------------------------------
+- Item 1 & 2 (URLs):
+  00-SUBMISSION-LINKS-AND-INDEX.txt
+
+- Item 3 (Technical Report, 10 pages .docx with embedded screenshots):
+  CNW2203-Technical-Report-Othieno-M-johnStephen.docx
+
+- Item 4 (Cloud Architecture Diagram & Explanation):
+  04-architecture-diagram/
+    - architecture-diagram.png
+    - architecture-diagram.svg
+    - architecture-diagram.mmd
+    - architecture-explanation.md
+
+- Item 5 (Terraform Formatting, Validation, Planning & Provisioning Evidence):
+  05-terraform-evidence/
+    - 04-local-tests-and-terraform-validate.png
+    - 10-aws-cloudshell-terraform-apply.png
+    - main.tf, variables.tf, providers.tf, outputs.tf, versions.tf
+
+- Item 6 (AWS Account Profile & Created Resources Evidence):
+  06-aws-account-and-resources/
+    - 10-aws-cloudshell-profile-and-resources.png
+    - 02-portal-homepage-desktop.png
+    - 05-portal-fullpage-with-footer.png
+
+- Item 7 (Successful & Failed GitHub Actions Executions):
+  07-github-actions-success-and-failure/
+    - 07-github-repository.png
+    - 08-github-actions-runs.png
+    - 09-github-actions-ci-pass.png
+    - 10-github-cd-oidc-success.png
+    - 13-controlled-failure-ci-red.png
+    - 14-controlled-failure-log.png
+    - 15-pr-merged-and-checks-green.png
+    - 17-github-actions-cd-merge-auto-deploy.png
+
+- Item 8 (Secure GitHub-to-AWS Authentication Using OIDC):
+  08-oidc-authentication-evidence/
+    - 10-github-cd-oidc-success.png
+    - 11-github-variables-and-secrets.png
+    - 11-oidc-sts-logs-terminal.png
+    - cd.yml
+    - main.tf
+
+- Item 9 (Automated Source-Code Change Deployment Evidence):
+  09-automated-deployment-update-evidence/
+    - 12-live-aws-s3-portal-v100.png
+    - 15-pr-merged-and-checks-green.png
+    - 16-live-aws-s3-portal-updated-v101.png
+    - 17-github-actions-cd-merge-auto-deploy.png
+
+- Item 10 (README File):
+  10-README.md
+

@@ -108,9 +108,12 @@ data "aws_iam_policy_document" "github_actions_trust" {
     }
 
     condition {
-      test     = "StringEquals"
+      test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.deploy_branch}"]
+      values = [
+        "repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.deploy_branch}",
+        "repo:${var.github_owner}@*/${var.github_repo}@*:ref:refs/heads/${var.deploy_branch}",
+      ]
     }
   }
 }

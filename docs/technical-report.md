@@ -12,7 +12,7 @@
 **Registration Number:** MAY24/BCS/4439U  
 **Programme:** BSc. Computer Science (Year 3, Semester 2)  
 **GitHub Repository:** `https://github.com/othienomjohnstephen-7tt/cloud-portal`  
-**Deployed Application URL:** `http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com` *(updated upon Terraform apply)*  
+**Deployed Application URL:** `http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com`  
 **Target AWS Region:** `eu-north-1` (Europe — Stockholm)  
 **Submission Date:** December 2026  
 
@@ -213,16 +213,16 @@ All automated tests reside in `tests/test_portal.py` and run both locally and in
 Local test execution confirmed **9 of 9 tests passing** (`Ran 9 tests in 0.164s — OK`), alongside clean `terraform fmt -check` and `terraform validate` results.
 
 ### 6.2 Live Accessibility and Automated Update Verification
-After `terraform apply` provisions the S3 bucket and GitHub Actions completes `cd.yml`, live verification is performed by:
-1. Opening the `website_url` output in a web browser and confirming HTTP 200 delivery, responsive navigation across desktop/mobile widths, interactive filtering, modal dialogs, resource downloads, and form validation.
-2. Pushing a controlled source change (e.g., adding a new announcement or bumping `version.json` to `1.0.1`) to `main`.
-3. Confirming `cd.yml` automatically syncs the updated assets to S3 and that refreshing the browser displays the new `Build ID`, `Commit SHA`, and updated content.
+After `terraform apply` provisioned the 9 AWS resources in account `734961071504` (`eu-north-1`) and configured GitHub Actions variables (`AWS_ROLE_ARN`, `S3_BUCKET_NAME`, `AWS_REGION`), live verification confirmed:
+1. **Initial OIDC Production Deployment (Run `#9`, ID `48769546269`):** GitHub Actions assumed `arn:aws:sts::734961071504:assumed-role/cloud-portal-prod-gha-deploy-role/GitHubActions` via OIDC, synced all 8 application files (`58.5 KiB`) to `s3://utamu-cnw2203-may24bcs4439u-portal`, and verified `HTTP Status: 200` with live `version.json` (`version: 1.0.0`, `buildId: build-9-2206236`, `commitSha: 2206236`).
+2. **Automated Code-Change Deployment on PR Merge (Run `#10`, ID `48770506001`):** Merging Pull Request `#1` (`712ca30`) into `main` automatically triggered `cd.yml`. Following the 12-second `Pre-Deployment CI Verification` gate, `Deploy Portal to AWS S3 via OIDC` deployed release `v1.0.1` in 20 seconds (`buildId: build-10-712ca30`, `deployedAt: 2026-12-11T11:10:25Z`).
+3. **Browser Verification:** Opening `http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com/` confirmed the updated `v1.0.1` header pill, `build-10-712ca30` status card, and **6 Active Notices** including the newly published `ann-006` release bulletin.
 
 ### 6.3 Controlled Failure Test Procedure, Observed Results, and Remediation
 To prove that the CI/CD pipeline prevents faulty changes from reaching AWS:
-1. **Controlled Failure Injection:** Create a feature branch (e.g., `test/controlled-failure`), introduce a deliberate defect—such as setting an invalid semantic version (`"invalid-version"`) in `app/version.json` or breaking HCL indentation in `terraform/main.tf`—and push the branch / open a Pull Request to `main`.
-2. **Observed Pipeline Behaviour:** GitHub Actions triggers `ci.yml`. `test_version_and_site_config_schemas` fails with `AssertionError: Regex didn't match: '^\d+\.\d+\.\d+$'` (and/or `terraform fmt -check` exits with code `3`). The workflow turns red, blocking the Pull Request from merging cleanly and preventing `deploy-to-aws` from executing.
-3. **Root Cause Remediation:** Inspect the failed GitHub Actions step log, restore the valid semantic version in `app/version.json` (or run `terraform fmt -recursive`), commit, and push the fix. The CI workflow re-runs automatically, turns green, and permits safe merging and deployment.
+1. **Controlled Failure Injection:** Created branch `feature/release-v1.0.1`, set `"version": "invalid-semver-test"` inside `app/version.json` (commit `6a4341c`), and opened Pull Request `#1` targeting `main`.
+2. **Observed Pipeline Behaviour (Run `#8`, ID `48770131537`):** GitHub Actions triggered `ci.yml`. While `Validate Terraform IaC` passed in 11s, `Validate & Test Web Portal` failed in 11s (`FAILED (failures=1)`) at `test_version_and_site_config_schemas` with `AssertionError: Regex didn't match: '^\d+\.\d+\.\d+$' not found in 'invalid-semver-test'`, exiting with code `1` and blocking deployment.
+3. **Root Cause Remediation:** Updated `app/version.json` to valid semantic version `"1.0.1"`, added announcement `ann-006` in `app/data/announcements.json`, verified all 9 tests passed locally (`0.080s`), and pushed commit `614c151` to the PR branch. Subsequent merge to `main` (`712ca30`) passed all CI checks and automatically deployed `v1.0.1` to AWS S3.
 
 ---
 
@@ -244,6 +244,7 @@ Hosting a static organisational portal on Amazon S3 in `eu-north-1` is highly co
 ### 7.3 Major Technical Decisions, Challenges, and Lessons Learned
 - **Decision — Static S3 Portal vs. EC2/Containerised Backend:** For a portal publishing announcements, organisational info, and resources, a client-side static architecture on S3 eliminates server patching, reduces attack surface, and dramatically lowers operational cost.
 - **Decision — Keyless OIDC vs. IAM User Keys:** Implementing OIDC added initial IAM trust-policy complexity (such as handling the single-provider-per-account constraint via `var.create_oidc_provider`), but provides substantially stronger security posture than static IAM keys.
+- **Challenge — GitHub OIDC Immutable ID `sub` Claim Format:** Initial OIDC role assumption failed with `Not authorized to perform sts:AssumeRoleWithWebIdentity`. Inspecting the decoded non-secret JWT claims revealed that GitHub Actions now embeds immutable numeric owner and repository IDs inside `sub` (`repo:othienomjohnstephen-7tt@245843813/cloud-portal@1492405449:ref:refs/heads/main`). Updating the IAM trust condition in `terraform/main.tf` from `StringEquals` to `StringLike` matching both `repo:othienomjohnstephen-7tt/cloud-portal:ref:refs/heads/main` and `repo:othienomjohnstephen-7tt@*/cloud-portal@*:ref:refs/heads/main` (alongside updating the current GitHub OIDC CA thumbprints) resolved the issue immediately while preserving strict branch-level restriction.
 - **Challenge — S3 Static Hosting HTTPS Limitation:** Native Amazon S3 website endpoints (`s3-website.<region>.amazonaws.com`) serve traffic over HTTP. In a future production enhancement, placing **Amazon CloudFront** with an ACM TLS certificate and Origin Access Control (OAC) in front of S3 would enable HTTPS, custom domain routing, and global edge caching while keeping the S3 bucket completely private.
 - **Lesson Learned:** Embedding a machine- and human-readable `version.json` file stamped by CI removes ambiguity during deployment verification, making automated smoke tests and user demonstrations effortless.
 
@@ -266,10 +267,10 @@ In accordance with UTAMU Academic Integrity Guidelines (Examination Instruction 
 ---
 
 ## Appendices (Supporting Evidence Index)
-All captured screenshots are compiled in `docs/evidence/` and indexed in `docs/evidence-report.md`:
+All 18 captured screenshots are compiled in `docs/evidence/` and embedded in `docs/evidence-report.md`:
 - **Appendix A:** Cloud Architecture Diagram (`docs/architecture-diagram.svg`, `docs/evidence/01-architecture-diagram.png`)
 - **Appendix B:** Web Portal UI Screenshots (`docs/evidence/02-portal-homepage-desktop.png`, `03-portal-fullpage-sections.png`, `05-portal-fullpage-with-footer.png`, `06-portal-mobile-responsive.png`)
-- **Appendix C:** Automated Testing & Terraform CLI Evidence (`docs/evidence/04-local-tests-and-terraform-validate.png`; `plan`/`apply` captured in AWS step)
-- **Appendix D:** GitHub Repository & GitHub Actions CI/CD Evidence (`docs/evidence/07-github-repository.png`, `08-github-actions-runs.png`, `09-github-actions-ci-pass.png`; OIDC CD pass & controlled failure captured in AWS step)
-- **Appendix E:** AWS Account Profile, S3 Resources, IAM OIDC & Live Deployed URL Evidence *(captured in AWS deployment step)*
+- **Appendix C:** Automated Testing & Terraform CLI Evidence (`docs/evidence/04-local-tests-and-terraform-validate.png`, `10-aws cloudshell output.png`)
+- **Appendix D:** GitHub Repository, OIDC CD Success & Controlled Failure Evidence (`docs/evidence/07-github-repository.png`, `08-github-actions-runs.png`, `09-github-actions-ci-pass.png`, `10-github-cd-oidc-success.png`, `11-oidc-sts-logs-terminal.png`, `13-controlled-failure-ci-red.png`, `14-controlled-failure-log.png`, `15-pr-merged-and-checks-green.png`, `17-github-actions-cd-merge-auto-deploy.png`)
+- **Appendix E:** Live Deployed AWS S3 Portal Before (`v1.0.0`) & After (`v1.0.1`) Automated Update (`docs/evidence/12-live-aws-s3-portal-v100.png`, `16-live-aws-s3-portal-updated-v101.png`)
 

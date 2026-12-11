@@ -4,6 +4,7 @@
 **Institution:** Universal Technology and Management University (UTAMU)  
 **Course:** CNW 2203 — Cloud Computing Project Examination  
 **Repository:** [https://github.com/othienomjohnstephen-7tt/cloud-portal](https://github.com/othienomjohnstephen-7tt/cloud-portal)  
+**Live Deployed Application URL:** [http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com](http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com)  
 **Target AWS Region:** `eu-north-1` (Europe — Stockholm)
 
 ---

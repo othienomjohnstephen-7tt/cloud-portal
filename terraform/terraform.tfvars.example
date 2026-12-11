@@ -1,0 +1,10 @@
+aws_region     = "eu-north-1"
+project_name   = "cloud-portal"
+environment    = "prod"
+bucket_name    = "utamu-cnw2203-may24bcs4439u-portal"
+github_owner   = "othienomjohnstephen-7tt"
+github_repo    = "cloud-portal"
+deploy_branch  = "main"
+student_name   = "Othieno M johnStephen"
+student_reg_no = "MAY24/BCS/4439U"
+

@@ -1,0 +1,27 @@
+flowchart LR
+    Dev["Developer Workstation\n(VS Code, Git, Terraform CLI)"] -->|"git push / PR"| GH["GitHub Repository\nothienomjohnstephen-7tt/cloud-portal"]
+
+    subgraph CI_CD["GitHub Actions Automation"]
+        direction TB
+        CI["CI Workflow (.github/workflows/ci.yml)\n- Python unittest suite\n- JS syntax check\n- terraform fmt / validate"]
+        CD["CD Workflow (.github/workflows/cd.yml)\n- Runs on merge/push to main\n- Stamps version.json build ID\n- Syncs app/ to S3"]
+        CI -->|"Gates merge & release"| CD
+    end
+
+    GH -->|"Trigger on PR / Push"| CI
+    GH -->|"Trigger on main"| CD
+
+    subgraph AWS["Amazon Web Services (eu-north-1 Stockholm)"]
+        direction TB
+        OIDC["AWS IAM OIDC Provider\ntoken.actions.githubusercontent.com"]
+        Role["IAM Role (Least Privilege)\ncloud-portal-prod-gha-deploy-role"]
+        S3["Amazon S3 Bucket\nutamu-cnw2203-may24bcs4439u-portal\n- Static Website Hosting\n- SSE-S3 AES256 Encryption\n- Bucket Versioning & Public Read Policy"]
+        OIDC -->|"Short-lived STS token\n(No static access keys)"| Role
+        Role -->|"s3:PutObject / DeleteObject / ListBucket"| S3
+    end
+
+    TF["Terraform IaC (terraform/*.tf)\nLocal state excluded via .gitignore"] -->|"terraform apply\nProvisions OIDC, IAM & S3"| AWS
+    CD -->|"OIDC JWT Exchange"| OIDC
+    CD -->|"aws s3 sync app/ s3://..."| S3
+    Users["Organisation Members & End Users\n(Web & Mobile Browsers)"] -->|"HTTP GET\nS3 Website Endpoint"| S3
+

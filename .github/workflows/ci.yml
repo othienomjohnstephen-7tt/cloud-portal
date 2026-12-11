@@ -1,0 +1,52 @@
+name: Continuous Integration (CI)
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-and-test-app:
+    name: Validate & Test Web Portal
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify JavaScript Syntax
+        run: node --check app/app.js
+
+      - name: Run Automated Portal & Hygiene Test Suite
+        run: python -m unittest discover -s tests -v
+
+  validate-terraform:
+    name: Validate Terraform IaC
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set Up HashiCorp Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Check Terraform Formatting
+        run: terraform -chdir=terraform fmt -check -recursive
+
+      - name: Initialize Terraform (Backend Disabled)
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Validate Terraform Configuration
+        run: terraform -chdir=terraform validate
+

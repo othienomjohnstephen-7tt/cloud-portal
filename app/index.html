@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Official online portal for publishing verified organisational information, announcements, and community resources, hosted on AWS." />
+  <title>BridgePoint Information Network — Information, Announcements &amp; Resources</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="top-utility-bar">
+      <div class="container utility-inner">
+        <span class="utility-notice">
+          <span class="status-dot" aria-hidden="true"></span>
+          Cloud Portal Operational — Hosted on AWS (eu-north-1)
+        </span>
+        <span class="utility-build" id="header-version-pill">Version v1.0.0</span>
+      </div>
+    </div>
+
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Portal Home">
+        <span class="brand-mark" id="brand-short" aria-hidden="true">BIN</span>
+        <span class="brand-text">
+          <strong id="brand-name">BridgePoint Information Network</strong>
+          <small id="brand-tagline">Partner &amp; Stakeholder Information, Announcements &amp; Resource Portal</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#announcements" class="nav-link">Announcements</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#information" class="nav-link">Information &amp; Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HOMEPAGE / PURPOSE SECTION -->
+    <section id="home" class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-badge">Official Organisational Online Portal</span>
+          <h1 id="hero-title">Trusted Information, Timely Announcements &amp; Essential Resources</h1>
+          <p class="hero-lead" id="hero-description">
+            A central cloud-hosted online portal enabling the organisation to publish verified information, timely announcements, and accessible resources to its members and stakeholders.
+          </p>
+          <div class="hero-actions">
+            <a href="#announcements" class="btn btn-red">View Announcements</a>
+            <a href="#resources" class="btn btn-outline-white">Browse Resource Library</a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-card" aria-label="Portal live summary and deployment status">
+          <div class="card-accent-stripe"></div>
+          <h2>Portal Status &amp; Build</h2>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-value" id="stat-announcements">5</span>
+              <span class="kpi-label">Active Notices</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value" id="stat-resources">5</span>
+              <span class="kpi-label">Published Resources</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value" id="stat-saved">0</span>
+              <span class="kpi-label">Saved Bookmarks</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">99.9%</span>
+              <span class="kpi-label">S3 Hosting SLA</span>
+            </div>
+          </div>
+          <dl class="build-meta-list">
+            <div>
+              <dt>Release Version</dt>
+              <dd id="app-version-badge">v1.0.0</dd>
+            </div>
+            <div>
+              <dt>Build Identifier</dt>
+              <dd id="app-build-id">build-100-initial</dd>
+            </div>
+            <div>
+              <dt>Environment</dt>
+              <dd id="app-environment">aws-s3-production</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MISSION PILLARS -->
+    <section class="pillars-section" aria-label="Portal core capabilities">
+      <div class="container pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-tag blue">01 · Transparency</span>
+          <h3>Verified Bulletins</h3>
+          <p>Centralised notices categorised by priority and department so stakeholders never miss critical updates.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-tag red">02 · Accessibility</span>
+          <h3>Self-Service Resources</h3>
+          <p>Instant search, preview, and download of handbooks, policies, onboarding forms, and annual summaries.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-tag blue">03 · Reliability</span>
+          <h3>Automated Cloud Delivery</h3>
+          <p>Provisioned with Terraform on AWS S3 and verified automatically through GitHub Actions CI/CD pipelines.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ANNOUNCEMENTS & NOTICES -->
+    <section id="announcements" class="portal-section section-light" aria-labelledby="announcements-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker red-text">Latest Bulletins</span>
+            <h2 id="announcements-heading">Announcements &amp; Notices</h2>
+            <p class="section-subtitle">Filter official updates by category, urgency, or keyword, and bookmark notices for quick reference.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Filter announcements">
+          <div class="search-field">
+            <label for="announcement-search" class="sr-only">Search announcements</label>
+            <input
+              type="search"
+              id="announcement-search"
+              placeholder="Search announcements by keyword or author..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-pills" id="announcement-categories" role="group" aria-label="Announcement category filters">
+            <button type="button" class="pill-btn active" data-category="All">All</button>
+            <button type="button" class="pill-btn" data-category="Operations">Operations</button>
+            <button type="button" class="pill-btn" data-category="Policy">Policy</button>
+            <button type="button" class="pill-btn" data-category="Events">Events</button>
+            <button type="button" class="pill-btn" data-category="General">General</button>
+          </div>
+
+          <div class="filter-toggles">
+            <label class="select-label" for="announcement-priority">Priority:</label>
+            <select id="announcement-priority" class="select-input">
+              <option value="All">All Priorities</option>
+              <option value="Urgent">Urgent Only</option>
+              <option value="Normal">Normal Only</option>
+            </select>
+            <button type="button" id="toggle-saved-btn" class="pill-btn" aria-pressed="false">
+              Saved Only (<span id="saved-count-inline">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="announcements-grid" class="cards-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RESOURCE LIBRARY -->
+    <section id="resources" class="portal-section section-white" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker blue-text">Documents &amp; Templates</span>
+            <h2 id="resources-heading">Resource Library</h2>
+            <p class="section-subtitle">Search, preview, and download official handbooks, forms, governance policies, and reports.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Filter resources">
+          <div class="search-field">
+            <label for="resource-search" class="sr-only">Search resources</label>
+            <input
+              type="search"
+              id="resource-search"
+              placeholder="Search handbooks, forms, or policies..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-pills" id="resource-categories" role="group" aria-label="Resource category filters">
+            <button type="button" class="pill-btn active" data-category="All">All</button>
+            <button type="button" class="pill-btn" data-category="Guides">Guides</button>
+            <button type="button" class="pill-btn" data-category="Forms">Forms</button>
+            <button type="button" class="pill-btn" data-category="Policies">Policies</button>
+            <button type="button" class="pill-btn" data-category="Reports">Reports</button>
+          </div>
+        </div>
+
+        <div id="resources-grid" class="cards-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ORGANISATION INFORMATION, FAQ & SUPPORT FORM -->
+    <section id="information" class="portal-section section-light" aria-labelledby="information-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker red-text">About &amp; Member Support</span>
+            <h2 id="information-heading">Organisation Information &amp; Support Desk</h2>
+            <p class="section-subtitle">Find contact details, browse frequently asked questions, or submit an inquiry directly to the administration desk.</p>
+          </div>
+        </div>
+
+        <div class="info-layout">
+          <div class="info-column">
+            <article class="info-card">
+              <h3>Organisation Directory</h3>
+              <ul class="directory-list">
+                <li>
+                  <strong>Office Hours</strong>
+                  <span id="info-hours">Mon - Fri, 08:30 - 17:00 EAT</span>
+                </li>
+                <li>
+                  <strong>Primary Email</strong>
+                  <span id="info-email">info@bridgepointnetwork.org</span>
+                </li>
+                <li>
+                  <strong>Support Line</strong>
+                  <span id="info-phone">+256 700 000 203</span>
+                </li>
+                <li>
+                  <strong>Location</strong>
+                  <span id="info-location">Kampala, Uganda</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="info-card">
+              <h3>Frequently Asked Questions</h3>
+              <div class="faq-list" id="faq-list">
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>How often are announcements and resources updated?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer" hidden>
+                    <p>Updates are published continuously via our automated GitHub Actions CI/CD pipeline whenever verified changes are merged to the main deployment branch.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>How can I verify I am viewing the latest portal release?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer" hidden>
+                    <p>Check the Release Version and Build Identifier displayed in the header bar, the Status card, or the page footer. Every automated deployment updates the build metadata.</p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    <span>Are the downloadable resources safe and official?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer" hidden>
+                    <p>Yes. All portal assets are validated by automated CI checks before being synced to encrypted Amazon S3 storage using short-lived OIDC credentials.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="info-column">
+            <article class="info-card">
+              <h3>Submit an Inquiry or Feedback</h3>
+              <form id="inquiry-form" novalidate>
+                <div class="form-group">
+                  <label for="inquiry-name">Full Name</label>
+                  <input type="text" id="inquiry-name" name="name" required minlength="2" placeholder="e.g. Jane Doe" />
+                </div>
+                <div class="form-group">
+                  <label for="inquiry-email">Email Address</label>
+                  <input type="email" id="inquiry-email" name="email" required placeholder="e.g. jane@example.org" />
+                </div>
+                <div class="form-group">
+                  <label for="inquiry-topic">Topic</label>
+                  <select id="inquiry-topic" name="topic">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Resource Request">Resource Request</option>
+                    <option value="Announcement Clarification">Announcement Clarification</option>
+                    <option value="Technical Support">Technical Support</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inquiry-message">Message <span class="char-count" id="char-count">0 / 300</span></label>
+                  <textarea id="inquiry-message" name="message" rows="4" required minlength="10" maxlength="300" placeholder="Describe your question or request (minimum 10 characters)..."></textarea>
+                </div>
+                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+                <button type="submit" class="btn btn-blue btn-full">Submit Inquiry</button>
+              </form>
+
+              <div class="recent-inquiries" id="recent-inquiries-wrapper" hidden>
+                <h4>Recent Submitted Inquiries (Session Log)</h4>
+                <ul id="recent-inquiries-list" class="inquiries-list"></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong id="footer-brand">BridgePoint Information Network</strong>
+        <p>Cloud-hosted information, announcements, and resource portal built with Terraform, AWS S3, and GitHub Actions CI/CD.</p>
+        <p class="footer-credit" id="footer-maintainer">Maintained by: Othieno M johnStephen (MAY24/BCS/4439U)</p>
+      </div>
+      <div class="footer-version-panel">
+        <h3>Deployment Verification</h3>
+        <p>Version: <code id="footer-version">v1.0.0</code></p>
+        <p>Build ID: <code id="footer-build-id">build-100-initial</code></p>
+        <p>Commit: <code id="footer-commit">local-dev</code></p>
+        <p>Updated: <code id="footer-deployed-at">2026-12-11T09:45:00Z</code></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE DETAIL MODAL -->
+  <div id="portal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-badge" class="badge">Notice</span>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 id="modal-title">Title</h3>
+      <p id="modal-meta" class="modal-meta"></p>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions" id="modal-actions">
+        <button type="button" id="modal-close-secondary" class="btn btn-blue">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

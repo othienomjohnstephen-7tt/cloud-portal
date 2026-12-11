@@ -1,0 +1,53 @@
+[
+  {
+    "id": "res-001",
+    "title": "Organisation Member Handbook (2026 Edition)",
+    "category": "Guides",
+    "format": "TXT",
+    "size": "42 KB",
+    "updatedAt": "2026-12-09",
+    "description": "Comprehensive guide covering organisational structure, member rights, communication channels, and portal usage.",
+    "previewContent": "ORGANISATION MEMBER HANDBOOK (2026 EDITION)\n\n1. Purpose: Provide clear governance, service standards, and communication workflows for members.\n2. Portal Sections: Home Overview, Announcements Board, Resource Library, and Information/Support Desk.\n3. Updates: Published automatically via CI/CD to ensure accurate versioned documentation."
+  },
+  {
+    "id": "res-002",
+    "title": "Partner Onboarding & Registration Form",
+    "category": "Forms",
+    "format": "TXT",
+    "size": "18 KB",
+    "updatedAt": "2026-12-06",
+    "description": "Standard intake checklist and metadata template for new community partners and institutional collaborators.",
+    "previewContent": "PARTNER ONBOARDING & REGISTRATION TEMPLATE\n\n- Organisation Name:\n- Primary Contact Person:\n- Official Email & Phone:\n- Collaboration Category (Education / Civic / Technical):\n- Declaration of Compliance with Information Policy."
+  },
+  {
+    "id": "res-003",
+    "title": "Cloud Portal Security & Governance Policy",
+    "category": "Policies",
+    "format": "TXT",
+    "size": "29 KB",
+    "updatedAt": "2026-12-05",
+    "description": "Official policy detailing S3 static hosting controls, Terraform state protection, and OIDC keyless deployment standards.",
+    "previewContent": "CLOUD PORTAL SECURITY & GOVERNANCE POLICY\n\n1. Infrastructure as Code: All AWS resources are provisioned reproducibly via Terraform.\n2. Access Control: GitHub Actions authenticates to AWS via short-lived OIDC tokens.\n3. Data Protection: State files are excluded from version control and buckets enforce SSE-S3 encryption."
+  },
+  {
+    "id": "res-004",
+    "title": "2026 Annual Operational Impact Summary",
+    "category": "Reports",
+    "format": "TXT",
+    "size": "64 KB",
+    "updatedAt": "2026-12-01",
+    "description": "Year-end summary of community outreach initiatives, resource distribution metrics, and service availability.",
+    "previewContent": "2026 ANNUAL OPERATIONAL IMPACT SUMMARY\n\n- Total Published Bulletins: 48\n- Partner Organisations Supported: 24\n- Portal Availability Target: 99.9%\n- Mean Deployment Lead Time: Under 2 minutes via automated GitHub Actions pipeline."
+  },
+  {
+    "id": "res-005",
+    "title": "2027 Stakeholder Briefing Agenda",
+    "category": "Guides",
+    "format": "TXT",
+    "size": "15 KB",
+    "updatedAt": "2026-12-08",
+    "description": "Session schedule, discussion topics, and preparation notes for the December 18 stakeholder briefing.",
+    "previewContent": "2027 STAKEHOLDER BRIEFING AGENDA\n\n10:00 - Welcome & 2026 Year in Review\n10:25 - Portal Enhancements & Automated Release Cadence\n10:50 - 2027 Resource Priorities & Q&A"
+  }
+]
+

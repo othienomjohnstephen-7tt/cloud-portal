@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ann-001",
+    "title": "Q4 Digital Services & Member Portal Launch",
+    "category": "Operations",
+    "priority": "Urgent",
+    "date": "2026-12-10",
+    "author": "Operations Directorate",
+    "summary": "Our unified online information and resource portal is now live on AWS cloud infrastructure with automated continuous delivery.",
+    "body": "Members and partner organisations can now access verified notices, policy guides, and downloadable operational templates from a single web portal. Updates are tested automatically and published via GitHub Actions to ensure high reliability and zero-downtime content delivery."
+  },
+  {
+    "id": "ann-002",
+    "title": "Annual Stakeholder Briefing & Resource Review",
+    "category": "Events",
+    "priority": "Normal",
+    "date": "2026-12-08",
+    "author": "Communications Office",
+    "summary": "Scheduled virtual briefing on 18 December 2026 to review upcoming 2027 community programs and compliance documentation.",
+    "body": "Department coordinators and registered community members are invited to join the year-end briefing at 10:00 EAT. Please download the 2027 Briefing Agenda from the Resource Library prior to the session and submit questions using the portal inquiry form."
+  },
+  {
+    "id": "ann-003",
+    "title": "Updated Information Security & Data Handling Policy",
+    "category": "Policy",
+    "priority": "Urgent",
+    "date": "2026-12-05",
+    "author": "Governance & Compliance",
+    "summary": "Revised guidelines for public document publishing, access control, and least-privilege cloud authentication are now in effect.",
+    "body": "All operational workflows now enforce keyless OpenID Connect (OIDC) federation for automated deployments, encrypted storage at rest, and strict separation between public portal assets and internal configuration state."
+  },
+  {
+    "id": "ann-004",
+    "title": "Holiday Schedule & Support Desk Availability",
+    "category": "General",
+    "priority": "Normal",
+    "date": "2026-12-02",
+    "author": "Administration Unit",
+    "summary": "Support desk operating hours and emergency contact channels for the December holiday period.",
+    "body": "Standard administrative inquiries submitted through the portal will receive responses within one business day through 23 December 2026. Urgent operational notices will continue to be posted directly to the Announcements board."
+  },
+  {
+    "id": "ann-005",
+    "title": "New Onboarding Pack for Partner Organisations",
+    "category": "Operations",
+    "priority": "Normal",
+    "date": "2026-11-28",
+    "author": "Partnerships Desk",
+    "summary": "Updated onboarding checklist, registration template, and governance overview added to the Resource Library.",
+    "body": "New partners can now download the standardized onboarding kit directly from the Resource Library section. Completed forms may be referenced when submitting an inquiry through the Information & Contact section."
+  }
+]
+

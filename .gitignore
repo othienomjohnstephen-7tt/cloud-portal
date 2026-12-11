@@ -1,0 +1,25 @@
+# Terraform state & local directories (NEVER commit state files or secrets)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Python & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+

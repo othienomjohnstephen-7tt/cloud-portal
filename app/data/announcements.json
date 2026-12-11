@@ -1,5 +1,15 @@
 [
   {
+    "id": "ann-006",
+    "title": "Portal Release v1.0.1 — Automated CI/CD & OIDC Verification Complete",
+    "category": "Operations",
+    "priority": "Urgent",
+    "date": "2026-12-11",
+    "author": "Cloud Engineering Team",
+    "summary": "Release v1.0.1 was verified by automated CI checks and published automatically to AWS S3 via keyless GitHub OIDC authentication.",
+    "body": "Following our controlled failure validation test on Pull Request #1, this release confirms that automated unit tests, Terraform IaC validation, and OIDC-authenticated deployment to Amazon S3 (eu-north-1) are operating end-to-end with zero manual file uploads."
+  },
+  {
     "id": "ann-001",
     "title": "Q4 Digital Services & Member Portal Launch",
     "category": "Operations",

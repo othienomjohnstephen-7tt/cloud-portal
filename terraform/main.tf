@@ -83,7 +83,12 @@ resource "aws_iam_openid_connect_provider" "github" {
 
   url             = "https://token.actions.githubusercontent.com"
   client_id_list  = ["sts.amazonaws.com"]
-  thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1", "1c58a3a8518e8759bf075b76b750d4f2df264fcd"]
+  thumbprint_list = [
+    "6938fd4d98bab03faadb97b34396831e3780aea1",
+    "1c58a3a8518e8759bf075b76b750d4f2df264fcd",
+    "cabd2a79a1076a31f21d253635cb039d4329a5e8",
+    "ab9d0263244dd0326eb67015705a667e79cfe998"
+  ]
 
   tags = {
     Name = "${var.project_name}-github-oidc-provider"

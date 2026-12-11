@@ -72,6 +72,20 @@ jobs:
           print("Stamped version.json:", data)
           PY
 
+      - name: Inspect OIDC Token Claims (Non-Secret Metadata)
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          req_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=sts.amazonaws.com"
+          req = urllib.request.Request(req_url, headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=10) as resp:
+              jwt = json.loads(resp.read().decode())["value"]
+          payload_b64 = jwt.split(".")[1] + "=" * (-len(jwt.split(".")[1]) % 4)
+          claims = json.loads(base64.urlsafe_b64decode(payload_b64))
+          safe = {k: claims.get(k) for k in ("iss", "aud", "sub", "repository", "ref", "event_name")}
+          print("OIDC claims:", json.dumps(safe, indent=2))
+          PY
+
       - name: Authenticate to AWS via OpenID Connect (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:

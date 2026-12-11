@@ -89,18 +89,18 @@
   <text x="1004" y="286" text-anchor="middle" fill="#0F3D7A" font-size="10" font-weight="700">Short-lived STS credentials</text>
 
   <!-- S3 Bucket Box -->
-  <rect x="678" y="348" width="438" height="142" rx="10" fill="#EFF6FF" stroke="#C8102E" stroke-width="2" />
+  <rect x="668" y="348" width="458" height="146" rx="10" fill="#EFF6FF" stroke="#C8102E" stroke-width="2" />
   <text x="897" y="373" text-anchor="middle" fill="#C8102E" font-size="13.5" font-weight="700">Amazon S3 Static Website Hosting</text>
   <text x="897" y="395" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="600">Bucket: utamu-cnw2203-may24bcs4439u-portal</text>
   <text x="897" y="418" text-anchor="middle" fill="#334155" font-size="11">• index.html (Portal UI) &amp; error.html (404 handler)</text>
   <text x="897" y="437" text-anchor="middle" fill="#334155" font-size="11">• SSE-S3 AES256 Encryption + Object Versioning Enabled</text>
   <text x="897" y="456" text-anchor="middle" fill="#334155" font-size="11">• Public Read Policy (s3:GetObject only) + Block Public ACLs</text>
-  <text x="897" y="476" text-anchor="middle" fill="#0F3D7A" font-size="10.5" font-weight="700">Endpoint: http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com</text>
+  <text x="897" y="478" text-anchor="middle" fill="#0F3D7A" font-size="9.5" font-weight="700">http://utamu-cnw2203-may24bcs4439u-portal.s3-website.eu-north-1.amazonaws.com</text>
 
   <!-- End Users Box -->
-  <rect x="760" y="518" width="275" height="68" rx="10" fill="#0F3D7A" filter="url(#shadow)" />
+  <rect x="735" y="518" width="324" height="68" rx="10" fill="#0F3D7A" filter="url(#shadow)" />
   <text x="897" y="544" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">6. Organisation End Users</text>
-  <text x="897" y="566" text-anchor="middle" fill="#E2E8F0" font-size="11">View notices, download resources &amp; verify live version</text>
+  <text x="897" y="566" text-anchor="middle" fill="#E2E8F0" font-size="10.5">View notices, download resources &amp; verify live version</text>
 
   <!-- Arrows -->
   <line x1="256" y1="182" x2="326" y2="182" stroke="#0F3D7A" stroke-width="2.5" marker-end="url(#arrow-blue)" />
@@ -113,8 +113,8 @@
   <line x1="452" y1="446" x2="452" y2="466" stroke="#C8102E" stroke-width="2.5" marker-end="url(#arrow-red)" />
 
   <!-- Terraform Apply arrow to AWS -->
-  <path d="M 256 540 L 620 540 L 620 420 L 674 420" fill="none" stroke="#C8102E" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-red)" />
-  <text x="295" y="560" fill="#C8102E" font-size="10.5" font-weight="700">terraform apply (Provisions AWS)</text>
+  <path d="M 146 565 L 146 620 L 620 620 L 620 420 L 664 420" fill="none" stroke="#C8102E" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-red)" />
+  <text x="380" y="636" text-anchor="middle" fill="#C8102E" font-size="10.5" font-weight="700">terraform apply (Provisions S3, OIDC Provider &amp; IAM Role)</text>
 
   <!-- OIDC exchange arrow -->
   <path d="M 570 515 L 625 515 L 625 252 L 692 252" fill="none" stroke="#0F3D7A" stroke-width="2.5" marker-end="url(#arrow-blue)" />
@@ -128,9 +128,9 @@
   <text x="1012" y="326" fill="#C8102E" font-size="10" font-weight="700">aws s3 sync</text>
 
   <!-- S3 to End Users -->
-  <line x1="897" y1="518" x2="897" y2="494" stroke="#0F3D7A" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <line x1="897" y1="518" x2="897" y2="498" stroke="#0F3D7A" stroke-width="2.5" marker-end="url(#arrow-blue)" />
 
   <!-- Footer Note -->
-  <text x="36" y="648" fill="#475569" font-size="11">UTAMU CNW 2203 Cloud Computing Project Examination — Author: Othieno M johnStephen (MAY24/BCS/4439U)</text>
+  <text x="36" y="662" fill="#475569" font-size="11">UTAMU CNW 2203 Cloud Computing Project Examination — Author: Othieno M johnStephen (MAY24/BCS/4439U)</text>
 </svg>
 

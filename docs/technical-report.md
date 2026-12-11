@@ -266,10 +266,10 @@ In accordance with UTAMU Academic Integrity Guidelines (Examination Instruction 
 ---
 
 ## Appendices (Supporting Evidence Index)
-Attach the captured screenshots following `docs/screenshots-checklist.md`:
-- **Appendix A:** Cloud Architecture Diagram (`docs/architecture-diagram.svg`)
-- **Appendix B:** Terraform CLI Evidence (`fmt`, `init`, `validate`, `plan`, `apply`) — Screenshot `S13`
-- **Appendix C:** AWS Account Profile & Created Resources (S3 Bucket, Website Hosting, Permissions, IAM OIDC Provider & Role) — Screenshots `S7`–`S12`
-- **Appendix D:** GitHub Repository, OIDC Variables & Actions Runs (Success, OIDC STS Proof, Controlled Failure & Auto-Deploy) — Screenshots `S1`–`S6`
-- **Appendix E:** Automated Test Output & Live Deployed Application Before/After Automated Update — Screenshots `S14`–`S16`
+All captured screenshots are compiled in `docs/evidence/` and indexed in `docs/evidence-report.md`:
+- **Appendix A:** Cloud Architecture Diagram (`docs/architecture-diagram.svg`, `docs/evidence/01-architecture-diagram.png`)
+- **Appendix B:** Web Portal UI Screenshots (`docs/evidence/02-portal-homepage-desktop.png`, `03-portal-fullpage-sections.png`, `05-portal-fullpage-with-footer.png`, `06-portal-mobile-responsive.png`)
+- **Appendix C:** Automated Testing & Terraform CLI Evidence (`docs/evidence/04-local-tests-and-terraform-validate.png`; `plan`/`apply` captured in AWS step)
+- **Appendix D:** GitHub Repository & GitHub Actions CI/CD Evidence (`docs/evidence/07-github-repository.png`, `08-github-actions-runs.png`, `09-github-actions-ci-pass.png`; OIDC CD pass & controlled failure captured in AWS step)
+- **Appendix E:** AWS Account Profile, S3 Resources, IAM OIDC & Live Deployed URL Evidence *(captured in AWS deployment step)*
 

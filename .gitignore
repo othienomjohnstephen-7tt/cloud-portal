@@ -23,3 +23,11 @@ Thumbs.db
 .env
 .env.*
 
+# Local submission bundle, screenshots & compiled report artifacts (kept locally for exam upload)
+screenshots/
+submission-deliverables/
+docs/evidence/
+docs/evidence-report.md
+docs/screenshots-checklist.md
+docs/CNW2203-Technical-Report-Othieno.pdf
+

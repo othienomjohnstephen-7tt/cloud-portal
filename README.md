@@ -55,10 +55,10 @@ cloud-portal/
 │   ├── styles.css                     # Responsive Red, Blue & White stylesheet
 │   └── version.json                   # Release version & CI-stamped build identifier
 ├── docs/
-│   ├── architecture-diagram.mmd       # Mermaid source for cloud architecture diagram
-│   ├── architecture-diagram.svg       # Vector cloud architecture diagram
-│   ├── screenshots-checklist.md       # Guide & direct links for required submission evidence
-│   └── technical-report.md            # Full 8–12 page technical examination report
+│   ├── CNW2203-Technical-Report-Othieno-M-johnStephen.pdf # Final 12-page technical report (PDF)
+│   ├── architecture-diagram.mmd                           # Mermaid source for cloud architecture diagram
+│   ├── architecture-diagram.svg                           # Vector cloud architecture diagram
+│   └── technical-report.md                                # Markdown technical examination report
 ├── terraform/
 │   ├── main.tf                        # S3 bucket, website config, policies, OIDC provider & IAM role
 │   ├── outputs.tf                     # Exported bucket name, website URL & OIDC role ARN
@@ -76,8 +76,11 @@ cloud-portal/
 
 ## 4. How to Reproduce the Implementation
 
-### Step 1: Run the Portal & Automated Tests Locally
+### Step 1: Clone, Test & Preview the Portal Locally
 ```powershell
+git clone https://github.com/othienomjohnstephen-7tt/cloud-portal.git
+cd cloud-portal
+
 # Run automated Python test suite
 python -m unittest discover -s tests -v
 
